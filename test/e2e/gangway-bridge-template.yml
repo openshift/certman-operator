@@ -7,6 +7,9 @@ parameters:
   - name: JOB_NAME
     required: true
     description: Prow periodic job name to trigger via Gangway
+  - name: GANGWAY_URL
+    required: true
+    description: Gangway API base URL without trailing slash (host only, no /v1 path); saas targets pass this so Prow cluster moves only require an app-interface change
   - name: POLL_INTERVAL
     value: "120"
     description: Seconds between status polls
@@ -50,10 +53,11 @@ objects:
                 - /bin/bash
                 - -ceu
                 - |
-                  GW="https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com/v1/executions"
+                  GW="${GANGWAY_URL}/v1/executions"
                   log() { echo "$(date +%H:%M:%S) $*" >&2; }
 
                   [[ "${TIMEOUT}" =~ ^[1-9][0-9]*$ ]] || { log "ERROR: TIMEOUT must be a positive integer"; exit 1; }
+                  [[ "${GANGWAY_URL}" =~ ^https://[^/]+$ ]] || { log "ERROR: GANGWAY_URL must be an https:// host without a path"; exit 1; }
                   [[ "${POLL_INTERVAL}" =~ ^[1-9][0-9]*$ ]] || { log "ERROR: POLL_INTERVAL must be a positive integer"; exit 1; }
                   [[ "${MAX_RETRIES}" =~ ^[0-9]+$ ]] || { log "ERROR: MAX_RETRIES must be a non-negative integer"; exit 1; }
                   [[ "${INITIAL_DELAY}" =~ ^[0-9]+$ ]] || { log "ERROR: INITIAL_DELAY must be a non-negative integer"; exit 1; }
@@ -189,6 +193,8 @@ objects:
               env:
                 - name: JOB_NAME
                   value: ${JOB_NAME}
+                - name: GANGWAY_URL
+                  value: ${GANGWAY_URL}
                 - name: GANGWAY_TOKEN
                   valueFrom:
                     secretKeyRef:
