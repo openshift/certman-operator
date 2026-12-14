@@ -43,7 +43,7 @@ spec:
       - name: url
         value: https://github.com/openshift/boilerplate
       - name: revision
-        value: 85e3fbd00af4d409b67bf9e77bfeacb97823c889
+        value: 63033bbdc9a17c7676ec4d3dd0b4e93822927562
       - name: pathInRepo
         value: pipelines/agentic-sdlc-check/pipeline.yaml
 status: {}
