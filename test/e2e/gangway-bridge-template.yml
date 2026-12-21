@@ -57,7 +57,7 @@ objects:
                   log() { echo "$(date +%H:%M:%S) $*" >&2; }
 
                   [[ "${TIMEOUT}" =~ ^[1-9][0-9]*$ ]] || { log "ERROR: TIMEOUT must be a positive integer"; exit 1; }
-                  [[ "${GANGWAY_URL}" =~ ^https://[^/]+$ ]] || { log "ERROR: GANGWAY_URL must be an https:// host without a path"; exit 1; }
+                  [[ "${GANGWAY_URL}" =~ ^https://[a-zA-Z0-9.-]+(:[0-9]+)?$ ]] || { log "ERROR: GANGWAY_URL must be host-only https (scheme + host + optional port, no path, query, fragment, or userinfo)"; exit 1; }
                   [[ "${POLL_INTERVAL}" =~ ^[1-9][0-9]*$ ]] || { log "ERROR: POLL_INTERVAL must be a positive integer"; exit 1; }
                   [[ "${MAX_RETRIES}" =~ ^[0-9]+$ ]] || { log "ERROR: MAX_RETRIES must be a non-negative integer"; exit 1; }
                   [[ "${INITIAL_DELAY}" =~ ^[0-9]+$ ]] || { log "ERROR: INITIAL_DELAY must be a non-negative integer"; exit 1; }
